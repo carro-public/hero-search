@@ -173,7 +173,7 @@ class ElasticSearchEngine extends Engine
      */
     public function map(Builder $builder, $results, $model)
     {
-        if (count($hits = Arr::get($results, 'hits.hits')) === 0) {
+        if (count($hits = Arr::get($results, 'hits.hits', [])) === 0) {
             return $model->newCollection();
         };
 
@@ -271,7 +271,7 @@ class ElasticSearchEngine extends Engine
 
     public function lazyMap(Builder $builder, $results, $model)
     {
-        if (count($hits = Arr::get($results, 'hits.hits')) === 0) {
+        if (count($hits = Arr::get($results, 'hits.hits', [])) === 0) {
             return $model->newCollection();
         }
 
